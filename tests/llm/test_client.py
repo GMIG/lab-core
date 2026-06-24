@@ -9,7 +9,7 @@ import pytest
 from langchain_core.messages import HumanMessage
 from pydantic import SecretStr
 
-from char_lab.config import Settings
+from lab_core.config import ProviderSettings
 from lab_core.llm import client as client_module
 from lab_core.llm.client import (
     build_chat_model,
@@ -21,8 +21,8 @@ from lab_core.models import LLMSettings
 from lab_core.runtime_logging import invocation_config
 
 
-def _settings(tmp_path: Path, *, api_key: str | None) -> Settings:
-    return Settings(
+def _settings(tmp_path: Path, *, api_key: str | None) -> ProviderSettings:
+    return ProviderSettings(
         project_root=tmp_path,
         openrouter_api_key=api_key,
         openrouter_base_url="https://example.invalid/v1",
@@ -188,13 +188,13 @@ def test_build_chat_model_separates_openrouter_clients_by_connection_identity(
 
     async def scenario() -> None:
         settings_a = _settings(tmp_path, api_key="test-key-a")
-        settings_b = Settings(
+        settings_b = ProviderSettings(
             project_root=tmp_path,
             openrouter_api_key="test-key-b",
             openrouter_base_url="https://example.invalid/v1",
             ollama_base_url="http://ollama.example:11434",
         )
-        settings_c = Settings(
+        settings_c = ProviderSettings(
             project_root=tmp_path,
             openrouter_api_key="test-key-a",
             openrouter_base_url="https://other.example.invalid/v1",
