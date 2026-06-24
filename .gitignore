@@ -1,0 +1,16 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+.worktrees/
+corpora/*
+!corpora/.gitkeep
+runs/legacy/*
+runs/experiments/*
+!runs/experiments/.gitkeep
+runs/sessions/*
+!runs/sessions/.gitkeep
