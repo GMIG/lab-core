@@ -14,3 +14,4 @@ runs/experiments/*
 !runs/experiments/.gitkeep
 runs/sessions/*
 !runs/sessions/.gitkeep
+*.egg-info/
